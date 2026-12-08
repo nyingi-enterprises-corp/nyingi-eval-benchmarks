@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nyingi-eval-benchmarks"
+version = "1.0.0"
+description = "Deterministic ROC-AUC, probability calibration (ECE, Brier, split-locked Platt scaling), and citation-span grounding evaluation harness for high-assurance AI systems."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [
+  {name = "Joshua Coon, Ph.D.", email = "joshua.coon@nyingienterprises.com"},
+  {name = "Teresa Coon, RN", email = "teresa.coon@nyingienterprises.com"},
+]
+keywords = ["ai-evaluation", "calibration", "roc-auc", "ece", "platt-scaling", "citation-grounding"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.6.0",
+  "bandit>=1.7.9",
+]
+
+[project.scripts]
+nyingi-eval = "nyingi_eval.cli:main"
+
+[project.urls]
+Homepage = "https://nyingienterprises.com"
+Repository = "https://github.com/nyingi-enterprises-corp/nyingi-eval-benchmarks"
+Issues = "https://github.com/nyingi-enterprises-corp/nyingi-eval-benchmarks/issues"
+Security = "https://github.com/nyingi-enterprises-corp/nyingi-eval-benchmarks/security/advisories/new"
+Changelog = "https://github.com/nyingi-enterprises-corp/nyingi-eval-benchmarks/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
