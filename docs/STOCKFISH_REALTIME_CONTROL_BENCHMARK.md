@@ -45,6 +45,21 @@ Two additional `v1` same-opening replication runs on the shared book prefix scor
 
 ---
 
+## Standalone Patch Verification on 100%-Disjoint Fishtest Time Controls (63,000 Games, December 18, 2026)
+
+To verify the standalone `root_tm_criticality.patch` directly without any harness code and with **zero opening overlap across all matches**, we applied `root_tm_criticality.patch` via `git apply` onto clean upstream Stockfish `master` (`84eda064146c63fa3b75464ad423d6bffce4d659`), confirmed bit-exact fixed-depth `bench = 2,447,458` nodes, and ran **63,000 games (`31,500` unique contiguous `UHO_4060_v1` openings `1..31500`, `Hash = 64 MB`)** across standard Fishtest STC (`10.0+0.10`), `30.0+0.30`, and LTC (`60.0+0.60`):
+
+| Cohort (Standalone Patch Directly Applied to `84eda06414`) | Disjoint Openings | Games | Paired Openings | Score % | Elo (+/- 95% CI) | LOS % | Two-Sided `p` | SPRT `[0,2]` LLR | Candidate Forfeits |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Pooled Fishtest STC (`10.0+0.10`)** *(3 blocks: `+0.52`, `+1.80`, `+1.17`)* | `1..12000`, `16501..28500` | 48,000 | 24,000 | 50.17% | `+1.17 +/- 1.43` | 94.50% | 0.1100 | `+0.622` | 1 |
+| **`30.0+0.30` Mid-TC** | `12001..15000` | 6,000 | 3,000 | 49.91% | `-0.64 +/- 3.79` | 37.08% | 0.7416 | `-0.877` | 0 |
+| **Pooled Fishtest LTC (`60.0+0.60`, depth `~24.9`)** *(2 blocks: `+4.63`, `+0.81`)* | `15001..16500`, `28501..31500` | 9,000 | 4,500 | 50.30% | `+2.08 +/- 2.96` | 91.60% | 0.1679 | `+0.949` | 0 |
+| **Pooled ALL Standalone Disjoint (`10s / 30s / 60s`)** | **`1..31500` (zero overlap)** | **63,000** | **31,500** | **50.16%** | **`+1.13 +/- 1.22`** | **96.44%** | **0.0713** | **`+0.643`** | **1** |
+
+Every STC block (`3/3`) and every LTC block (`2/2`, zero double-losses and zero forfeits across `9,000` LTC games) scored positively, with consistent `+1.1` to `+2.1` Elo across both short and long controls. Larger official Fishtest SPRT runs remain necessary to push LLR past the `+2.94` pass bound.
+
+---
+
 ## Full Disclosure of Separate Experimental Variants Tested (Not in Released Patch)
 
 To avoid selection bias, both other candidate configurations evaluated in the same Wave-2 campaign are reported separately below (neither is included in `root_tm_criticality.patch`):
