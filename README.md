@@ -52,11 +52,15 @@ nyingi-eval verify-grounding --input data/clinical_claim_grounding_synthetic.jso
 
 ## Synthetic Benchmark Datasets Included
 
-All included datasets in [`data/`](./data) contain 100% fictional synthetic records (`SYN-...` identifiers; zero real patient, agency, or vendor data):
+The three JSONL datasets below in [`data/`](./data) contain 100% fictional synthetic records (`SYN-...` identifiers; zero real patient, agency, or vendor data):
 
 - [`data/clinical_claim_grounding_synthetic.jsonl`](./data/clinical_claim_grounding_synthetic.jsonl): 6 synthetic clinical note statements testing dosage and unit grounding.
 - [`data/public_records_pii_synthetic.jsonl`](./data/public_records_pii_synthetic.jsonl): 60 synthetic validation/test candidate PII spans for calibration testing.
 - [`data/procurement_threshold_synthetic.jsonl`](./data/procurement_threshold_synthetic.jsonl): 80 synthetic validation/test compliance risk scores demonstrating `ECE` reduction under split-locked Platt scaling.
+
+## Real-Time Search Benchmark Report (Measured Engine Matches)
+
+- [`docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md`](./docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md) & [`data/stockfish_root_tm_benchmark_summary.json`](./data/stockfish_root_tm_benchmark_summary.json): Measured `fastchess` match outcomes evaluating a root time-allocation controller against unmodified GPLv3 Stockfish `master` (`42,000` zero-same-TC-replay games / `56,000` total `v1` games, Apache-2.0 summary only; zero GPLv3 code included).
 
 ## Running Tests, Formatting, Linting & Static Security Analysis
 
