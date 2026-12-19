@@ -58,8 +58,9 @@ The three JSONL datasets below in [`data/`](./data) contain 100% fictional synth
 - [`data/public_records_pii_synthetic.jsonl`](./data/public_records_pii_synthetic.jsonl): 60 synthetic validation/test candidate PII spans for calibration testing.
 - [`data/procurement_threshold_synthetic.jsonl`](./data/procurement_threshold_synthetic.jsonl): 80 synthetic validation/test compliance risk scores demonstrating `ECE` reduction under split-locked Platt scaling.
 
-## Real-Time Search Benchmark Report (Measured Engine Matches)
+## Measured Engine & Model Benchmark Reports
 
+- [`docs/MULTISTEP_VERIFIED_PIPELINE_BENCHMARK.md`](./docs/MULTISTEP_VERIFIED_PIPELINE_BENCHMARK.md) & [`data/multistep_verified_pipeline_benchmark_summary.json`](./data/multistep_verified_pipeline_benchmark_summary.json): Measured multi-step verified tool-pipeline synthesis outcomes on an exact-duplicate-free, in-distribution split for compact open-weight models (3.8B and 14B, matched `n = 200` including 40 negative/invalid traps; zero-shot 31.0%–70.0% verifier pass / 25.5%–49.0% exact normalized arguments rising to 97.5%–98.0% on both metrics post-adaptation across 45 exercised tools from a 48-tool catalog; Apache-2.0 outcomes summary only).
 - [`docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md`](./docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md) & [`data/stockfish_root_tm_benchmark_summary.json`](./data/stockfish_root_tm_benchmark_summary.json): Measured `fastchess` match outcomes evaluating a root time-allocation controller against unmodified GPLv3 Stockfish `master` (`56,000` short-TC games + `123,000` standalone Fishtest STC/LTC resolution games, Apache-2.0 summary only; zero GPLv3 code included).
 
 ## Running Tests, Formatting, Linting & Static Security Analysis

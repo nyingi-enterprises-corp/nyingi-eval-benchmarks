@@ -1,0 +1,172 @@
+{
+  "benchmark_name": "Multi-Step Verified Tool-Pipeline Synthesis on Compact Open-Weight Models",
+  "organization": "Nyingi Enterprises Corp.",
+  "published_date": "2026-12-18",
+  "evaluation_protocol": {
+    "domains": [
+      "Deterministic software and control module synthesis (22 Python + 2 compiled C99 canonical tool targets)",
+      "Exact mathematical verification (24 canonical tool targets; 21 exercised in held-out positives)"
+    ],
+    "total_tool_catalog_size": 48,
+    "tools_exercised_in_held_out_positives": 45,
+    "pipeline_lengths_tested": [2, 3],
+    "precision_and_hardware": "bfloat16 on a single data-center GPU; single training run per model (no quantized or on-device measurements in this summary).",
+    "split_integrity": {
+      "split_type": "exact-duplicate-free, in-distribution split (train and test share tool families and prompt templates with new parameters and/or identifiers)",
+      "pre_split_deduplication": "Deduplicated by normalized prompt text and canonical (tool, normalized_args) tuples for all non-refusal actions prior to 80/20 train/test split; refusal/abstain actions were exempt from argument deduplication.",
+      "code_unique_pos_train": 3695,
+      "code_unique_pos_test": 924,
+      "code_unique_neg_train": 345,
+      "code_unique_neg_test": 87,
+      "math_unique_pos_train": 2513,
+      "math_unique_pos_test": 629,
+      "math_unique_neg_train": 293,
+      "math_unique_neg_test": 74,
+      "train_pipelines": 3000,
+      "matched_test_pipelines": 200,
+      "test_positive_pipelines": 160,
+      "test_negative_trap_pipelines": 40,
+      "test_trap_verifier_caught_invalid": 35,
+      "test_trap_model_refusal_required": 5,
+      "test_software_pipelines": 100,
+      "test_math_pipelines": 100,
+      "test_two_step_pipelines": 133,
+      "test_three_step_pipelines": 67,
+      "verified_zero_prompt_text_overlap": true,
+      "verified_zero_non_refusal_tool_args_overlap": true,
+      "gold_reference_test200_pass": "200/200"
+    },
+    "zero_shot_prompt_design": "Native chat template (apply_chat_template) with domain-scoped system prompt listing that domain's 24 tool names and argument names plus refusal/abstain action names; no argument types, prose descriptions, few-shot examples, or standalone prose refusal instructions.",
+    "pass_criterion": "All-steps verifier pass on matched n=200 test set: exact step count (2 or 3), deterministic argument-faithfulness pass, exact canonical tool + live verification pass on positive steps, and expected rejection/falsification verifier status on trap steps. exact_normalized_args_pass_pct additionally requires matching the reference tool and normalized argument values on all ordinary tool calls (accepting any non-empty reason string on refusal/abstain actions) plus passing verification. negative_trap_step_catch_pct reports the share of the 40 trap pipelines whose embedded trap step achieved the expected rejection/falsification status regardless of whether non-trap steps in the same pipeline passed.",
+    "reference_spec_defect_disclosure": "Four test trap pipelines from a single software trap template expected a boolean normalization argument not stated in the step text; all scores are reported strictly as-graded without excluding them.",
+    "scope_boundary": "Prompts presented explicitly numbered, independent Step 1, Step 2, and (for 3-step tasks) Step 3 sub-specifications without inter-step data-passing wires. High-level outcome summaries only; corpora, adapters, and internal verifiers are not published in this repository."
+  },
+  "models": [
+    {
+      "base_model": "microsoft/Phi-3.5-mini-instruct",
+      "parameter_scale": "3.8B",
+      "paired_sft_to_rl_mcnemar": {
+        "fixed_by_rl": 1,
+        "regressed_by_rl": 1,
+        "net_tasks": 0,
+        "exact_two_sided_p": 1.0
+      },
+      "final_wilson_95_ci_pct": {
+        "overall_all_steps_pass": [94.3, 98.9],
+        "negative_trap_pipelines": [76.9, 96.0]
+      },
+      "model_refusal_trap_pipelines_passed": {
+        "zero_shot": "0/5",
+        "post_supervised_adaptation": "5/5",
+        "post_verifier_guided_rl": "5/5"
+      },
+      "stages": {
+        "zero_shot_native_with_tool_arg_list": {
+          "n": 200,
+          "all_steps_verifier_pass_pct": 31.0,
+          "exact_normalized_args_pass_pct": 25.5,
+          "tool_sequence_match_pct": 47.0,
+          "positive_pipelines_pass_pct": 33.75,
+          "negative_trap_pipelines_pass_pct": 20.0,
+          "negative_trap_step_catch_pct": 27.5,
+          "software_pipeline_pass_pct": 57.0,
+          "math_pipeline_pass_pct": 5.0,
+          "two_step_pass_pct": 33.08,
+          "three_step_pass_pct": 26.87,
+          "argument_faithfulness_rejections": 10
+        },
+        "post_supervised_adaptation": {
+          "n": 200,
+          "all_steps_verifier_pass_pct": 97.5,
+          "exact_normalized_args_pass_pct": 97.5,
+          "tool_sequence_match_pct": 100.0,
+          "positive_pipelines_pass_pct": 99.38,
+          "negative_trap_pipelines_pass_pct": 90.0,
+          "negative_trap_step_catch_pct": 90.0,
+          "software_pipeline_pass_pct": 96.0,
+          "math_pipeline_pass_pct": 99.0,
+          "two_step_pass_pct": 97.74,
+          "three_step_pass_pct": 97.01,
+          "argument_faithfulness_rejections": 0
+        },
+        "post_verifier_guided_rl": {
+          "n": 200,
+          "all_steps_verifier_pass_pct": 97.5,
+          "exact_normalized_args_pass_pct": 97.5,
+          "tool_sequence_match_pct": 100.0,
+          "positive_pipelines_pass_pct": 99.38,
+          "negative_trap_pipelines_pass_pct": 90.0,
+          "negative_trap_step_catch_pct": 90.0,
+          "software_pipeline_pass_pct": 96.0,
+          "math_pipeline_pass_pct": 99.0,
+          "two_step_pass_pct": 97.74,
+          "three_step_pass_pct": 97.01,
+          "argument_faithfulness_rejections": 0
+        }
+      }
+    },
+    {
+      "base_model": "microsoft/phi-4",
+      "parameter_scale": "14B",
+      "paired_sft_to_rl_mcnemar": {
+        "fixed_by_rl": 3,
+        "regressed_by_rl": 0,
+        "net_tasks": 3,
+        "exact_two_sided_p": 0.25
+      },
+      "final_wilson_95_ci_pct": {
+        "overall_all_steps_pass": [95.0, 99.2],
+        "negative_trap_pipelines": [80.1, 97.4]
+      },
+      "model_refusal_trap_pipelines_passed": {
+        "zero_shot": "1/5",
+        "post_supervised_adaptation": "5/5",
+        "post_verifier_guided_rl": "5/5"
+      },
+      "stages": {
+        "zero_shot_native_with_tool_arg_list": {
+          "n": 200,
+          "all_steps_verifier_pass_pct": 70.0,
+          "exact_normalized_args_pass_pct": 49.0,
+          "tool_sequence_match_pct": 88.0,
+          "positive_pipelines_pass_pct": 75.0,
+          "negative_trap_pipelines_pass_pct": 50.0,
+          "negative_trap_step_catch_pct": 77.5,
+          "software_pipeline_pass_pct": 95.0,
+          "math_pipeline_pass_pct": 45.0,
+          "two_step_pass_pct": 68.42,
+          "three_step_pass_pct": 73.13,
+          "argument_faithfulness_rejections": 1
+        },
+        "post_supervised_adaptation": {
+          "n": 200,
+          "all_steps_verifier_pass_pct": 96.5,
+          "exact_normalized_args_pass_pct": 96.5,
+          "tool_sequence_match_pct": 98.0,
+          "positive_pipelines_pass_pct": 97.5,
+          "negative_trap_pipelines_pass_pct": 92.5,
+          "negative_trap_step_catch_pct": 92.5,
+          "software_pipeline_pass_pct": 95.0,
+          "math_pipeline_pass_pct": 98.0,
+          "two_step_pass_pct": 96.99,
+          "three_step_pass_pct": 95.52,
+          "argument_faithfulness_rejections": 1
+        },
+        "post_verifier_guided_rl": {
+          "n": 200,
+          "all_steps_verifier_pass_pct": 98.0,
+          "exact_normalized_args_pass_pct": 98.0,
+          "tool_sequence_match_pct": 99.5,
+          "positive_pipelines_pass_pct": 99.38,
+          "negative_trap_pipelines_pass_pct": 92.5,
+          "negative_trap_step_catch_pct": 92.5,
+          "software_pipeline_pass_pct": 97.0,
+          "math_pipeline_pass_pct": 99.0,
+          "two_step_pass_pct": 99.25,
+          "three_step_pass_pct": 95.52,
+          "argument_faithfulness_rejections": 0
+        }
+      }
+    }
+  ]
+}
