@@ -60,7 +60,7 @@ The three JSONL datasets below in [`data/`](./data) contain 100% fictional synth
 
 ## Real-Time Search Benchmark Report (Measured Engine Matches)
 
-- [`docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md`](./docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md) & [`data/stockfish_root_tm_benchmark_summary.json`](./data/stockfish_root_tm_benchmark_summary.json): Measured `fastchess` match outcomes evaluating a root time-allocation controller against unmodified GPLv3 Stockfish `master` (`42,000` zero-same-TC-replay games / `56,000` total `v1` games, Apache-2.0 summary only; zero GPLv3 code included).
+- [`docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md`](./docs/STOCKFISH_REALTIME_CONTROL_BENCHMARK.md) & [`data/stockfish_root_tm_benchmark_summary.json`](./data/stockfish_root_tm_benchmark_summary.json): Measured `fastchess` match outcomes evaluating a root time-allocation controller against unmodified GPLv3 Stockfish `master` (`56,000` short-TC games + `123,000` standalone Fishtest STC/LTC resolution games, Apache-2.0 summary only; zero GPLv3 code included).
 
 ## Running Tests, Formatting, Linting & Static Security Analysis
 
